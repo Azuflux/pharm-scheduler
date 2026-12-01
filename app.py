@@ -10,10 +10,12 @@ import streamlit as st
 from scheduler.loader import LoaderError
 from scheduler.pipeline import run
 from scheduler.template_builder import refresh_template
+from scheduler.version import APP_NAME, VERSION
 
-st.set_page_config(page_title="Pharmacist Scheduler", page_icon="🗓️", layout="centered")
+st.set_page_config(page_title=APP_NAME, page_icon="🗓️", layout="centered")
 
-st.title("Pharmacist Scheduler")
+st.title(APP_NAME)
+st.caption(f"Version {VERSION}")
 st.write(
     "Upload your schedule workbook. Everything you've already entered is kept; "
     "the program fills the blank cells and gives you back a finished copy to download."

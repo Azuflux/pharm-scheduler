@@ -1,5 +1,5 @@
-"""Rebuild the live check blocks (days/target per pay period and Shifts Fulfilled) and the
-Instructions text in a template or schedule, without running the solver.
+"""Rebuild the live check blocks (days/target per pay period and Shifts Fulfilled) in a
+template or schedule, without running the solver. Nothing else in the workbook changes.
 
 Use it after adding or removing a pharmacist or role, so the formulas cover the new rows.
 

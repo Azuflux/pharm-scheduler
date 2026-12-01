@@ -501,12 +501,6 @@ def build_template(t: Template, out_path: str | Path, look: dict | None = None) 
 
 
 def refresh_template(path: str | Path, out_path: str | Path | None = None) -> Path:
-    """Bring an existing template (or schedule) up to date without solving: current Instructions
-    text plus freshly built live check blocks. Keeps the sheet's look and every entry."""
-    path = Path(path)
-    out_path = Path(out_path or path)
-    wb = openpyxl.load_workbook(path)
-    if config.INSTRUCTIONS_SHEET in wb.sheetnames:
-        write_instructions(wb[config.INSTRUCTIONS_SHEET])
-    wb.save(out_path)
-    return refresh_file(out_path)
+    """Bring an existing template (or schedule) up to date without solving: freshly built live
+    check blocks. Keeps the sheet's look, every entry, and the Instructions as the user wrote them."""
+    return refresh_file(path, out_path)

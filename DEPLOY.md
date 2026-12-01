@@ -1,4 +1,4 @@
-# Putting the Pharmacist Scheduler online
+# Putting the Pharmacy Department Scheduler online
 
 The web app (`app.py`) lets anyone you invite upload a schedule workbook, watch it build,
 and download the finished copy. These steps host it free on **Streamlit Community Cloud**,

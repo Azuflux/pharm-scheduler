@@ -15,7 +15,7 @@ LEVELS = [("error", "ERRORS (must fix before solving)"),
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Check a pharmacist schedule template.")
+    ap = argparse.ArgumentParser(description="Check a schedule template.")
     ap.add_argument("template", help=".xlsx or .csv template")
     ap.add_argument("--sheet", help="worksheet name (default: first sheet)")
     ap.add_argument("--year", type=int, help="year for dates written without one")

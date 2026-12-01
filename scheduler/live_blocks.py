@@ -143,8 +143,8 @@ def write_days_block(t: Template, lay: Layout, base_font: Font) -> dict[str, obj
     periods = t.periods()
     tot_c = tgt_col + len(periods) + 1
     nonpay = [c for c, info in t.codes.items() if not info["counts_for_pay"]]
+    nonpay_up = {c.upper() for c in nonpay}
     ppd = t.settings.pay_period_days
-    assign = _assign(t)
     cached: dict[str, object] = {}
 
     def count_expr(rng: str) -> str:
@@ -230,7 +230,14 @@ def write_days_block(t: Template, lay: Layout, base_font: Font) -> dict[str, obj
                 n_t = _scaled(s.target_days, len(dates), ppd) if has_target else 0
             cell.value = (f'=IF(AND(ISNUMBER({tref}),N({tref})>0),({cnt})&"/"&({tgt}),'
                           f'IF(({cnt})=0,"",{cnt}))')
-            n = sum(1 for d in dates if (pid, d) in assign and t.code_counts_for_pay(assign[pid, d]))
+            # mirror the formula: any non-blank cell except codes that don't count toward days
+            # (so a code not defined yet still counts, as it does in Excel)
+            n = 0
+            for d in dates:
+                v = ws.cell(r, lay.date_cols[d]).value
+                v = "" if v is None else str(v).replace("\xa0", " ").strip()
+                if v and v.upper() not in nonpay_up:
+                    n += 1
             cached[cell.coordinate] = f"{n}/{n_t}" if has_target else (n if n else "")
 
     rng = f"{L(tgt_col + 1)}{lay.first_row}:{L(tot_c)}{lay.last_row}"

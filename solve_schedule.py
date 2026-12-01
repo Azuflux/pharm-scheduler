@@ -13,7 +13,7 @@ from scheduler.pipeline import run
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Fill a pharmacist schedule template.")
+    ap = argparse.ArgumentParser(description="Fill a schedule template.")
     ap.add_argument("template", help=".xlsx or .csv template")
     ap.add_argument("--out", help="output .xlsx (default: <template>_solved.xlsx next to the template)")
     ap.add_argument("--sheet", help="worksheet name (default: first sheet)")

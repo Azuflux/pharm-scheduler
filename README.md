@@ -1,4 +1,6 @@
-# Pharmacist Scheduler
+# Pharmacy Department Scheduler (V3.0)
+
+The version shown in the app lives in `scheduler/version.py`.
 
 Fills the open cells of a schedule workbook with CP-SAT and writes a new .xlsx.
 
@@ -125,7 +127,7 @@ comp days; same role on back-to-back days.
 - `scheduler/writer.py`: output workbook
 - `scheduler/template_builder.py`: builds the multi-sheet template
 - `scheduler/colors.py`: converts palette/theme colors to RGB
-- `refresh_checks.py`: rebuilds the live check blocks and Instructions text without solving
+- `refresh_checks.py`: rebuilds the live check blocks without solving (nothing else changes)
 - `import_format.py`: copies a live schedule's formatting, codes and legend into a template
 - `scheduler/pipeline.py`: one run (load, check, solve, write) with progress reporting
 - `app.py`: the web app; `requirements.txt` and `.streamlit/config.toml` for hosting
