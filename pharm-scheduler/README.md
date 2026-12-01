@@ -1,4 +1,6 @@
-# Pharmacist Scheduler
+# Pharmacy Department Scheduler (V3.0)
+
+The version shown in the app lives in `scheduler/version.py`.
 
 Fills the open cells of a schedule workbook with CP-SAT and writes a new .xlsx.
 
